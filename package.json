@@ -1,0 +1,40 @@
+{
+  "name": "todo-app-gestion-temps",
+  "version": "1.0.0",
+  "description": "Application Todo avec gestion de temps - HTML/CSS/JS/TailwindCSS",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 3000",
+    "build": "echo 'No build step required - static files only'",
+    "clean": "rm -rf node_modules package-lock.json"
+  },
+  "keywords": [
+    "todo",
+    "task-manager",
+    "time-management",
+    "productivity",
+    "html",
+    "css",
+    "javascript",
+    "tailwindcss"
+  ],
+  "author": "Todo App Developer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/todo-app-gestion-temps.git"
+  },
+  "homepage": "https://github.com/username/todo-app-gestion-temps#readme",
+  "bugs": {
+    "url": "https://github.com/username/todo-app-gestion-temps/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "> 1%",
+    "not dead"
+  ]
+}

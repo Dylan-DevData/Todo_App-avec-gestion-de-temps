@@ -1,0 +1,79 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Réunion d'équipe projet",
+      "description": "Discussion sur les objectifs du trimestre et répartition des tâches",
+      "category": "travail",
+      "priority": "high",
+      "dueDate": "2024-01-20T10:00",
+      "duration": 90,
+      "completed": false,
+      "createdAt": "2024-01-15T08:00:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": 2,
+      "title": "Préparer présentation client",
+      "description": "Créer les slides pour la démo du nouveau produit",
+      "category": "travail",
+      "priority": "high",
+      "dueDate": "2024-01-18T14:30",
+      "duration": 120,
+      "completed": false,
+      "createdAt": "2024-01-15T09:00:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": 3,
+      "title": "Faire les courses",
+      "description": "Liste de courses pour la semaine : légumes, fruits, produits laitiers",
+      "category": "personnel",
+      "priority": "medium",
+      "dueDate": "2024-01-16T18:00",
+      "duration": 45,
+      "completed": true,
+      "createdAt": "2024-01-14T16:00:00.000Z",
+      "completedAt": "2024-01-15T12:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "title": "Réviser pour l'examen",
+      "description": "Chapitre 5 et 6 du cours de mathématiques",
+      "category": "personnel",
+      "priority": "medium",
+      "dueDate": "2024-01-19T20:00",
+      "duration": 180,
+      "completed": false,
+      "createdAt": "2024-01-15T10:00:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": 5,
+      "title": "URGENT : Corriger bug production",
+      "description": "Erreur 500 sur la page de paiement - impact client critique",
+      "category": "urgent",
+      "priority": "high",
+      "dueDate": "2024-01-15T16:00",
+      "duration": 60,
+      "completed": true,
+      "createdAt": "2024-01-15T11:00:00.000Z",
+      "completedAt": "2024-01-15T14:30:00.000Z"
+    },
+    {
+      "id": 6,
+      "title": "Aller à la salle de sport",
+      "description": "Séance de musculation + cardio - 1h30",
+      "category": "loisirs",
+      "priority": "low",
+      "dueDate": "2024-01-17T19:00",
+      "duration": 90,
+      "completed": false,
+      "createdAt": "2024-01-15T12:00:00.000Z",
+      "completedAt": null
+    }
+  ],
+  "lastTaskId": 6,
+  "version": "1.0.0",
+  "exportedAt": "2024-01-15T15:00:00.000Z"
+}

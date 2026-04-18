@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Manager Pro - Gestion de Temps</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen font-sans">
+    <!-- Header avec navigation améliorée -->
+    <header class="bg-white/80 backdrop-blur-lg shadow-lg border-b border-white/20 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo et titre -->
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gradient-to-r from-blue-600 to-purple-600 p-2 rounded-xl shadow-lg">
+                        <i class="fas fa-tasks text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                            Todo Manager Pro
+                        </h1>
+                        <p class="text-xs text-gray-500 hidden sm:block">Gérez vos tâches intelligemment</p>
+                    </div>
+                </div>
+
+                <!-- Actions rapides -->
+                <div class="flex items-center space-x-2">
+                    <button id="themeToggle" class="p-2 rounded-lg hover:bg-gray-100 transition-colors" title="Changer de thème">
+                        <i class="fas fa-moon text-gray-600"></i>
+                    </button>
+                    <button id="notificationToggle" class="p-2 rounded-lg hover:bg-gray-100 transition-colors relative" title="Notifications">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span id="notificationBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                    </button>
+                    <div class="hidden sm:block text-right">
+                        <p class="text-sm font-medium text-gray-900" id="currentDate"></p>
+                        <p class="text-xs text-gray-500" id="currentTime"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+            <!-- Sidebar avec statistiques améliorées -->
+            <div class="xl:col-span-1 space-y-6">
+                <!-- Statistiques principales -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-6 animate-slideInLeft">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-lg font-bold text-gray-900 flex items-center">
+                            <i class="fas fa-chart-pie text-blue-600 mr-2"></i>
+                            Statistiques
+                        </h2>
+                        <button id="refreshStats" class="p-1 rounded-lg hover:bg-gray-100 transition-colors" title="Actualiser">
+                            <i class="fas fa-sync-alt text-gray-400"></i>
+                        </button>
+                    </div>
+
+                    <!-- Métriques principales -->
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl p-4 text-white shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-blue-100 text-sm">Total Tâches</p>
+                                    <p class="text-2xl font-bold" id="totalTasks">0</p>
+                                </div>
+                                <div class="bg-white/20 p-2 rounded-lg">
+                                    <i class="fas fa-list text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-xl p-4 text-white shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-emerald-100 text-sm">Terminées</p>
+                                    <p class="text-2xl font-bold" id="completedTasks">0</p>
+                                    <p class="text-xs text-emerald-200" id="completionRate">0%</p>
+                                </div>
+                                <div class="bg-white/20 p-2 rounded-lg">
+                                    <i class="fas fa-check-circle text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-xl p-4 text-white shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-amber-100 text-sm">En cours</p>
+                                    <p class="text-2xl font-bold" id="pendingTasks">0</p>
+                                </div>
+                                <div class="bg-white/20 p-2 rounded-lg">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-red-500 to-rose-500 rounded-xl p-4 text-white shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-red-100 text-sm">En retard</p>
+                                    <p class="text-2xl font-bold" id="overdueTasks">0</p>
+                                </div>
+                                <div class="bg-white/20 p-2 rounded-lg">
+                                    <i class="fas fa-exclamation-triangle text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Barre de progression -->
+                    <div class="mt-6">
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Progression</span>
+                            <span id="progressText">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                            <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions rapides -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-6 animate-slideInLeft">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-zap text-purple-600 mr-2"></i>
+                        Actions Rapides
+                    </h3>
+                    <div class="space-y-3">
+                        <button id="clearCompletedBtn" class="w-full bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 px-4 py-3 rounded-xl transition-all duration-200 flex items-center justify-center shadow-sm">
+                            <i class="fas fa-trash mr-2"></i>
+                            <span class="font-medium">Nettoyer terminées</span>
+                        </button>
+                        <button id="exportBtn" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-4 py-3 rounded-xl transition-all duration-200 flex items-center justify-center shadow-lg">
+                            <i class="fas fa-download mr-2"></i>
+                            <span class="font-medium">Exporter</span>
+                        </button>
+                        <button id="importBtn" class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-4 py-3 rounded-xl transition-all duration-200 flex items-center justify-center shadow-lg">
+                            <i class="fas fa-upload mr-2"></i>
+                            <span class="font-medium">Importer</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Catégories -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-6 animate-slideInLeft">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-tags text-indigo-600 mr-2"></i>
+                        Catégories
+                    </h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-blue-50 border border-blue-200">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
+                                <span class="text-sm font-medium text-blue-700">Travail</span>
+                            </div>
+                            <span class="text-sm text-blue-600 font-bold" id="workCount">0</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-green-50 border border-green-200">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                                <span class="text-sm font-medium text-green-700">Personnel</span>
+                            </div>
+                            <span class="text-sm text-green-600 font-bold" id="personalCount">0</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-red-50 border border-red-200">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-red-500 rounded-full mr-3"></div>
+                                <span class="text-sm font-medium text-red-700">Urgent</span>
+                            </div>
+                            <span class="text-sm text-red-600 font-bold" id="urgentCount">0</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-purple-50 border border-purple-200">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-purple-500 rounded-full mr-3"></div>
+                                <span class="text-sm font-medium text-purple-700">Loisirs</span>
+                            </div>
+                            <span class="text-sm text-purple-600 font-bold" id="leisureCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone principale -->
+            <div class="xl:col-span-3 space-y-6">
+                <!-- Formulaire d'ajout amélioré -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-6 animate-slideInUp">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900 flex items-center">
+                            <i class="fas fa-plus-circle text-blue-600 mr-2"></i>
+                            Nouvelle Tâche
+                        </h2>
+                        <button id="toggleForm" class="text-gray-400 hover:text-gray-600 transition-colors">
+                            <i class="fas fa-chevron-up text-lg"></i>
+                        </button>
+                    </div>
+
+                    <form id="taskForm" class="space-y-6">
+                        <!-- Ligne 1: Titre et Priorité -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center">
+                                    <i class="fas fa-heading text-blue-500 mr-2"></i>
+                                    Titre *
+                                </label>
+                                <input type="text" id="taskTitle" required
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                                       placeholder="Entrez un titre descriptif...">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center">
+                                    <i class="fas fa-exclamation-triangle text-orange-500 mr-2"></i>
+                                    Priorité
+                                </label>
+                                <select id="taskPriority" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200 bg-white/50 backdrop-blur-sm">
+                                    <option value="low">🟢 Faible</option>
+                                    <option value="medium" selected>🔵 Moyenne</option>
+                                    <option value="high">🔴 Élevée</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Ligne 2: Description et Catégorie -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center">
+                                    <i class="fas fa-align-left text-green-500 mr-2"></i>
+                                    Description
+                                </label>
+                                <textarea id="taskDescription" rows="3"
+                                          class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200 bg-white/50 backdrop-blur-sm resize-none"
+                                          placeholder="Ajoutez des détails..."></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center">
+                                    <i class="fas fa-tag text-purple-500 mr-2"></i>
+                                    Catégorie
+                                </label>
+                                <select id="taskCategory" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200 bg-white/50 backdrop-blur-sm">
+                                    <option value="travail">💼 Travail</option>
+                                    <option value="personnel">👤 Personnel</option>
+                                    <option value="urgent">🚨 Urgent</option>
+                                    <option value="loisirs">🎯 Loisirs</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Ligne 3: Date et Durée -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center">
+                                    <i class="fas fa-calendar-alt text-indigo-500 mr-2"></i>
+                                    Date d'échéance
+                                </label>
+                                <input type="datetime-local" id="taskDueDate"
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200 bg-white/50 backdrop-blur-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center">
+                                    <i class="fas fa-clock text-teal-500 mr-2"></i>
+                                    Durée estimée (min)
+                                </label>
+                                <input type="number" id="taskDuration" min="1" placeholder="60"
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200 bg-white/50 backdrop-blur-sm">
+                            </div>
+                        </div>
+
+                        <!-- Boutons d'action -->
+                        <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-gray-200">
+                            <button type="submit" class="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 rounded-xl transition-all duration-200 flex items-center justify-center shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                                <i class="fas fa-plus mr-2"></i>
+                                <span class="font-semibold">Ajouter la tâche</span>
+                            </button>
+                            <button type="button" id="clearFormBtn" class="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl transition-all duration-200 flex items-center justify-center shadow-sm">
+                                <i class="fas fa-times mr-2"></i>
+                                <span class="font-medium">Annuler</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Barre de recherche et filtres -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-6 animate-slideInUp">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                        <!-- Recherche -->
+                        <div class="flex-1 max-w-md">
+                            <div class="relative">
+                                <input type="text" id="searchInput" placeholder="Rechercher des tâches..."
+                                       class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200 bg-white/50 backdrop-blur-sm">
+                                <i class="fas fa-search absolute left-4 top-4 text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- Filtres -->
+                        <div class="flex flex-wrap gap-2">
+                            <button class="filter-btn active px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl transition-all duration-200 shadow-lg" data-filter="all">
+                                <i class="fas fa-list mr-2"></i>Toutes
+                            </button>
+                            <button class="filter-btn px-4 py-2 bg-gradient-to-r from-amber-100 to-amber-200 text-amber-700 rounded-xl hover:shadow-md transition-all duration-200" data-filter="pending">
+                                <i class="fas fa-clock mr-2"></i>En cours
+                            </button>
+                            <button class="filter-btn px-4 py-2 bg-gradient-to-r from-emerald-100 to-emerald-200 text-emerald-700 rounded-xl hover:shadow-md transition-all duration-200" data-filter="completed">
+                                <i class="fas fa-check-circle mr-2"></i>Terminées
+                            </button>
+                            <button class="filter-btn px-4 py-2 bg-gradient-to-r from-red-100 to-red-200 text-red-700 rounded-xl hover:shadow-md transition-all duration-200" data-filter="overdue">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>En retard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Liste des tâches -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-6 animate-slideInUp">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900 flex items-center">
+                            <i class="fas fa-tasks text-blue-600 mr-2"></i>
+                            Mes Tâches
+                        </h2>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-sm text-gray-600">
+                                <span id="taskCount">0 tâche(s)</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button id="sortByDate" class="p-2 rounded-lg hover:bg-gray-100 transition-colors" title="Trier par date">
+                                    <i class="fas fa-calendar text-gray-600"></i>
+                                </button>
+                                <button id="sortByPriority" class="p-2 rounded-lg hover:bg-gray-100 transition-colors" title="Trier par priorité">
+                                    <i class="fas fa-exclamation-triangle text-gray-600"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conteneur des tâches -->
+                    <div id="tasksContainer" class="space-y-4 min-h-[200px]">
+                        <!-- Les tâches seront ajoutées ici dynamiquement -->
+                    </div>
+
+                    <!-- État vide amélioré -->
+                    <div id="emptyState" class="text-center py-16 hidden">
+                        <div class="max-w-md mx-auto">
+                            <div class="bg-gradient-to-r from-blue-100 to-purple-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-inbox text-4xl text-blue-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Aucune tâche trouvée</h3>
+                            <p class="text-gray-600 mb-6">Commencez par ajouter votre première tâche pour organiser votre journée !</p>
+                            <button onclick="document.getElementById('taskTitle').focus()" class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                                <i class="fas fa-plus mr-2"></i>Ajouter une tâche
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal d'édition amélioré -->
+    <div id="editModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50 animate-fadeIn">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900 flex items-center">
+                            <i class="fas fa-edit text-blue-600 mr-3"></i>
+                            Modifier la tâche
+                        </h3>
+                        <button id="closeEditModal" class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-times text-gray-400 hover:text-gray-600 text-xl"></i>
+                        </button>
+                    </div>
+
+                    <form id="editTaskForm" class="space-y-6">
+                        <input type="hidden" id="editTaskId">
+
+                        <!-- Même structure que le formulaire d'ajout -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Titre *</label>
+                                <input type="text" id="editTaskTitle" required
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Priorité</label>
+                                <select id="editTaskPriority" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200">
+                                    <option value="low">🟢 Faible</option>
+                                    <option value="medium">🔵 Moyenne</option>
+                                    <option value="high">🔴 Élevée</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
+                                <textarea id="editTaskDescription" rows="3"
+                                          class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200 resize-none"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Catégorie</label>
+                                <select id="editTaskCategory" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200">
+                                    <option value="travail">💼 Travail</option>
+                                    <option value="personnel">👤 Personnel</option>
+                                    <option value="urgent">🚨 Urgent</option>
+                                    <option value="loisirs">🎯 Loisirs</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Date d'échéance</label>
+                                <input type="datetime-local" id="editTaskDueDate"
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Durée (min)</label>
+                                <input type="number" id="editTaskDuration" min="1"
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-gray-200">
+                            <button type="submit" class="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 rounded-xl transition-all duration-200 flex items-center justify-center shadow-lg">
+                                <i class="fas fa-save mr-2"></i>
+                                <span class="font-semibold">Enregistrer</span>
+                            </button>
+                            <button type="button" id="cancelEditBtn" class="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl transition-all duration-200 flex items-center justify-center">
+                                <i class="fas fa-times mr-2"></i>
+                                <span class="font-medium">Annuler</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Système de notifications amélioré -->
+    <div id="notificationContainer" class="fixed top-4 right-4 z-50 space-y-2">
+        <!-- Les notifications seront ajoutées ici -->
+    </div>
+
+    <!-- Indicateur de chargement -->
+    <div id="loadingIndicator" class="fixed inset-0 bg-black/20 backdrop-blur-sm hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 flex items-center space-x-4">
+            <div class="animate-spin rounded-full h-8 w-8 border-4 border-blue-200 border-t-blue-600"></div>
+            <span class="text-gray-700 font-medium">Chargement...</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="demo.js"></script>
+</body>
+</html>
